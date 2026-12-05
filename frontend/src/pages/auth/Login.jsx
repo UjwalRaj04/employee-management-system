@@ -137,7 +137,18 @@ function Login() {
                                 Forgot Password?
                             </button>
                     </div>
+
+                    {/*Sign In button */}
+                    <button
+                        type="submit"
+                        className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg flex items-center justify-center gap-2 transition-colors">
+                            Sign In
+                            <ArrowRight size={18}/>
+                        </button>
                 </form>
+
+                {/*Footer */}
+                
             </div>
         </div>
     )
