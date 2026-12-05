@@ -1,6 +1,6 @@
-import { LogIn } from "lucide-react";
+import Login from "./pages/auth/Login";
 function App() {
-    return <LogIn />
+    return <Login />
 }
 
 export default App;
