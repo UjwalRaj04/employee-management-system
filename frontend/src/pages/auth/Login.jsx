@@ -64,7 +64,79 @@ function Login() {
 
                 {/*Login Form*/}
                 <form onSubmit={handleSubmit}>
+                    <div className="mb-5">
+                        <label className="block text-sm font-medium text-slate-700 mb-2">
+                            Email Address
+                        </label>
                     
+                    <div className="relative">
+                        <Mail 
+                            size={18}
+                            className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"/>
+
+                        <input 
+                            type="email"
+                            placeholder="Enter your email"
+                            value={email}
+                            onChange={(event)=>setEmail(event.target.value)}
+                            required
+                            autoComplete="email"
+                            className="w-full border border-slate-300 rounded-lg py-3 pl-10 pr-4 text-sm outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"/>    
+                    </div>
+                    </div>
+                        {/*password */}
+                    <div className="mb-5">
+                        <label className="block text-sm font-medium text-slate-700 mb-2">
+                            Password
+                        </label>
+
+                        <div className="relative">
+                            <LockKeyHole
+                                size={18}
+                                className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"/>
+
+                            <input 
+                                type={showPassword ? "text": "password"}
+                                placeholder="Enter your password"
+                                value={password}
+                                onChange={(event)=>setPassword(event.target.value)} 
+                                required
+                                autoComplete="current-password"
+                                className="w-full border border-slate-300 rounded-lg py-3 pl-10 pr-12 text-sm outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"/>
+
+                                <button
+                                    type="button"
+                                    onClick={()=>setShowPassword(!showPassword)}
+                                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                                    aria-label={showPassword ? "Hide password" : "Show password"}>
+                                {showPassword ? (
+                                    <EyeOff size={18}/>
+                                ) : (
+                                    <Eye size={18}/>
+                                )}
+                                
+                                </button>   
+                        </div>
+                    </div>
+
+                    {/*remember me */}
+                    <div className="flex items-center justify-between mb-6">
+                        <label className="flex items-center gap-2 text-sm text-slate-600 cursor-pointer">
+                            <input
+                                type="checkbox"
+                                checked={remeberMe}
+                                onChange={(event)=>setRememberMe(event.target.checked)}
+                                className="w-4 h-4 accent-blue-600"/>
+
+                                Remember me
+                        </label>
+
+                        <button
+                            type="button"
+                            className="text-sm font-medium text-blue-600 hover:text-blue-700">
+                                Forgot Password?
+                            </button>
+                    </div>
                 </form>
             </div>
         </div>
