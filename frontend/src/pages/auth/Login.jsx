@@ -31,14 +31,14 @@ function Login() {
 
     return (
         <div className="min-h-screen bg-slate-100 flex items-center justify-center p-4">
-            
+
             {/*Main Login Container*/}
             <div className="w-full max-w-md bg-white rounded-2xl shadow-xl p-8">
 
                 {/*Shiftmate Branding */}
                 <div className="flex flex-col items-center mb-8">
                     <div className="w-14 h-14 bg-blue-600 rounded-xl flex items-center justify-center mb-4">
-                        <CalendarDays size={30} className="text-white"/>
+                        <CalendarDays size={30} className="text-white" />
                     </div>
 
                     <h1 className="text-3xl font-bold text-slate-900">
@@ -68,23 +68,23 @@ function Login() {
                         <label className="block text-sm font-medium text-slate-700 mb-2">
                             Email Address
                         </label>
-                    
-                    <div className="relative">
-                        <Mail 
-                            size={18}
-                            className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"/>
 
-                        <input 
-                            type="email"
-                            placeholder="Enter your email"
-                            value={email}
-                            onChange={(event)=>setEmail(event.target.value)}
-                            required
-                            autoComplete="email"
-                            className="w-full border border-slate-300 rounded-lg py-3 pl-10 pr-4 text-sm outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"/>    
+                        <div className="relative">
+                            <Mail
+                                size={18}
+                                className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+
+                            <input
+                                type="email"
+                                placeholder="Enter your email"
+                                value={email}
+                                onChange={(event) => setEmail(event.target.value)}
+                                required
+                                autoComplete="email"
+                                className="w-full border border-slate-300 rounded-lg py-3 pl-10 pr-4 text-sm outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
+                        </div>
                     </div>
-                    </div>
-                        {/*password */}
+                    {/*password */}
                     <div className="mb-5">
                         <label className="block text-sm font-medium text-slate-700 mb-2">
                             Password
@@ -93,29 +93,29 @@ function Login() {
                         <div className="relative">
                             <LockKeyHole
                                 size={18}
-                                className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"/>
+                                className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
 
-                            <input 
-                                type={showPassword ? "text": "password"}
+                            <input
+                                type={showPassword ? "text" : "password"}
                                 placeholder="Enter your password"
                                 value={password}
-                                onChange={(event)=>setPassword(event.target.value)} 
+                                onChange={(event) => setPassword(event.target.value)}
                                 required
                                 autoComplete="current-password"
-                                className="w-full border border-slate-300 rounded-lg py-3 pl-10 pr-12 text-sm outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"/>
+                                className="w-full border border-slate-300 rounded-lg py-3 pl-10 pr-12 text-sm outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
 
-                                <button
-                                    type="button"
-                                    onClick={()=>setShowPassword(!showPassword)}
-                                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
-                                    aria-label={showPassword ? "Hide password" : "Show password"}>
+                            <button
+                                type="button"
+                                onClick={() => setShowPassword(!showPassword)}
+                                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                                aria-label={showPassword ? "Hide password" : "Show password"}>
                                 {showPassword ? (
-                                    <EyeOff size={18}/>
+                                    <EyeOff size={18} />
                                 ) : (
-                                    <Eye size={18}/>
+                                    <Eye size={18} />
                                 )}
-                                
-                                </button>   
+
+                            </button>
                         </div>
                     </div>
 
@@ -125,26 +125,26 @@ function Login() {
                             <input
                                 type="checkbox"
                                 checked={remeberMe}
-                                onChange={(event)=>setRememberMe(event.target.checked)}
-                                className="w-4 h-4 accent-blue-600"/>
+                                onChange={(event) => setRememberMe(event.target.checked)}
+                                className="w-4 h-4 accent-blue-600" />
 
-                                Remember me
+                            Remember me
                         </label>
 
                         <button
                             type="button"
                             className="text-sm font-medium text-blue-600 hover:text-blue-700">
-                                Forgot Password?
-                            </button>
+                            Forgot Password?
+                        </button>
                     </div>
 
                     {/*Sign In button */}
                     <button
                         type="submit"
                         className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg flex items-center justify-center gap-2 transition-colors">
-                            Sign In
-                            <ArrowRight size={18}/>
-                        </button>
+                        Sign In
+                        <ArrowRight size={18} />
+                    </button>
                 </form>
 
                 {/*Footer */}
