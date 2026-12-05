@@ -148,8 +148,14 @@ function Login() {
                 </form>
 
                 {/*Footer */}
-                
+                <div className="mt-8 text-center">
+                    <p className="text-xs text-slate-400">
+                        Secure Workfoce Management powered by ShiftMate.
+                    </p>
+                </div>
             </div>
         </div>
-    )
+    );
 }
+
+export default Login;
