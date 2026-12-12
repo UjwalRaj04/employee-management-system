@@ -26,7 +26,7 @@ function Login() {
     const [errorMessage, setErrorMessage] = useState("");
     const [successMessage, setSuccessMessage] = useState("");
 
-    const handleSubmit = (event) => {
+    const handleSubmit = async (event) => {
         event.preventDefault();
 
         //clear previous messages
@@ -36,7 +36,7 @@ function Login() {
         setIsLoading(true);
 
         try {
-            //sebd login details to backend
+            //send login details to backend
             const response = await api.post("/auth/login", {
                 email: email.trim(),
                 password,
