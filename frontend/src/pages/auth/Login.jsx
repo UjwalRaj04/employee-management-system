@@ -68,12 +68,7 @@ function Login() {
             //stop loading
             setIsLoading(false);
         };
-        console.log({
-            email,
-            password,
-            remeberMe,
-        });
-        //alert("Login API integration will be added in the next stage.");
+        
     };
 
     return (
