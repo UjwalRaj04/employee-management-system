@@ -3,10 +3,10 @@ import {
     Eye,
     EyeOff,
     Mail,
-    LockKeyHole,
+    LockKeyhole,
     ArrowRight,
     CalendarDays,
-} from 'lucide-react';
+} from "lucide-react";
 
 function Login() {
 
@@ -91,7 +91,7 @@ function Login() {
                         </label>
 
                         <div className="relative">
-                            <LockKeyHole
+                            <LockKeyhole
                                 size={18}
                                 className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
 
