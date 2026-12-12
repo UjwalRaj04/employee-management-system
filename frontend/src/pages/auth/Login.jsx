@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { use, useState } from "react";
 import {
     Eye,
     EyeOff,
@@ -8,19 +8,38 @@ import {
     CalendarDays,
 } from "lucide-react";
 
+import api from "../../services/api";
+
 function Login() {
-
+    //Store email and password
     const [email, setEmail] = useState("");
-
     const [password, setPassword] = useState("");
 
+    //Control password visibility
     const [showPassword, setShowPassword] = useState(false);
 
     const [remeberMe, setRememberMe] = useState(false);
 
+    //Loading and error states
+    const [isLoading, setIsLoading]=useState(false);
+    const [errorMessage, setErrorMessage]=useState("");
+    const [successMessage, setSuccessMessage]=useState("");
+
     const handleSubmit = (event) => {
         event.preventDefault();
 
+        //clear previous messages
+        setErrorMessage("");
+        setSuccessMessage("");
+
+        setIsLoading(true);
+
+        try{
+            const response = await api.post("/auth/login",{
+                email:email.trim(),
+                password,
+            });
+        }
         console.log({
             email,
             password,
