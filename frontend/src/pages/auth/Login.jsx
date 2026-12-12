@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 
 import api from "../../services/api";
+import { name } from "nodemailer/lib/package-info.js";
 
 function Login() {
     //Store email and password
@@ -21,9 +22,9 @@ function Login() {
     const [remeberMe, setRememberMe] = useState(false);
 
     //Loading and error states
-    const [isLoading, setIsLoading]=useState(false);
-    const [errorMessage, setErrorMessage]=useState("");
-    const [successMessage, setSuccessMessage]=useState("");
+    const [isLoading, setIsLoading] = useState(false);
+    const [errorMessage, setErrorMessage] = useState("");
+    const [successMessage, setSuccessMessage] = useState("");
 
     const handleSubmit = (event) => {
         event.preventDefault();
@@ -34,18 +35,45 @@ function Login() {
 
         setIsLoading(true);
 
-        try{
-            const response = await api.post("/auth/login",{
-                email:email.trim(),
+        try {
+            //sebd login details to backend
+            const response = await api.post("/auth/login", {
+                email: email.trim(),
                 password,
             });
-        }
+
+            //get token and user info
+            const { token, user } = response.data;
+
+            //sotre login info
+            const storage = remeberMe ? localStorage : sessionStorage;
+
+            storage.setItem("token", token)
+            storage.setItem("user", JSON.stringify(user));
+
+            //display welcome msg
+            setSuccessMessage(`Welcome back ${user.name}!`);
+
+            console.log("Login Successfull:", user);
+
+        } catch (error) {
+
+            //backend error msgs
+            if(error.response){
+                setErrorMessage(error.response.data.message || "Login Failed");
+            }else{
+                setErrorMessage("Unable to connect to the server. Please try again.");
+            }
+        } finally{
+            //stop loading
+            setIsLoading(false);
+        };
         console.log({
             email,
             password,
             remeberMe,
         });
-        alert("Login API integration will be added in the next stage.");
+        //alert("Login API integration will be added in the next stage.");
     };
 
     return (
