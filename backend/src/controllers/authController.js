@@ -60,6 +60,13 @@ const loginUser = async (req, res) => {
             });
         }
 
+        // Check whether the account is active
+        if (user.status !== "active") {
+            return res.status(403).json({
+                message: "Your account is inactive. Please contact your administrator.",
+            });
+        }
+
         if (user.role !== "platformAdmin" && !user.organisationId) {
             return res.status(403).json({
                 message: "Your account is not associated with an organisation",
