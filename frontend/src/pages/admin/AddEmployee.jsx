@@ -46,7 +46,8 @@ function AddEmployee(){
                         value={email}
                         onChange={(event)=>setEmail(event.target.value)}
                         placeholder="Enter employee email"
-                        className="w-full rounded-lg border border-slate-300 p-3 outline-none focus:border-blue-500" />
+                        className="w-full rounded-lg border border-slate-300 p-3 outline-none focus:border-blue-500"
+                        required />
                 </div>
 
             </form>
