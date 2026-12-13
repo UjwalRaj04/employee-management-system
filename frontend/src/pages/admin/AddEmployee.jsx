@@ -52,7 +52,7 @@ function AddEmployee() {
                             Employee Email
                         </label>
                         <input
-                            type="text"
+                            type="email"
                             value={email}
                             onChange={(event) => setEmail(event.target.value)}
                             placeholder="Enter employee email"
