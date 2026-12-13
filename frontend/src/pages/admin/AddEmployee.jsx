@@ -2,14 +2,12 @@ import { useState } from "react";
 
 function AddEmployee() {
 
-    //Store employee name
-    const [name, setName] = useState("");
-
-    //Store employee email
-    const [email, setEmail] = useState("");
-
-    //Store employee phone
-    const [phone, setPhone] = useState("");
+    //Store Employee Details
+    const [employee, setEmployee]=useState({
+        name:"",
+        email:"",
+        phone:""
+    });
 
     const handleSubmit = (event) => {
         event.preventDefault();
