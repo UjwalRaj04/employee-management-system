@@ -10,7 +10,7 @@ function App() {
             {/*Default Page */}
             <Route path="/" element={<Navigate to="/login" replace />}/>
 
-            <Route path="/addemployee" element={<AddEmployee/>}/>
+            <Route path="/admin/add-employee" element={<AddEmployee/>}/>
         </Routes>
     )
 }
