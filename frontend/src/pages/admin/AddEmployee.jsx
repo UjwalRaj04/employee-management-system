@@ -49,7 +49,11 @@ function AddEmployee(){
                         className="w-full rounded-lg border border-slate-300 p-3 outline-none focus:border-blue-500"
                         required />
                 </div>
-
+                <button
+                    type="submit"
+                    className="rounded-lg bg-blue-600 px-6 py-3 font-medium text-white hover:bg-blue-700" >
+                      Add Employee  
+                </button>
             </form>
             </div>
         </div>
