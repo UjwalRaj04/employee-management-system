@@ -18,9 +18,9 @@ function AddEmployee() {
         }
 
 
-        console.log("Employee Name:", name);
-        console.log("Employee email:", email);
-        console.log("Employee Phone Number:", phone);
+        console.log("Employee Name:", employee.name);
+        console.log("Employee email:", employee.email);
+        console.log("Employee Phone Number:", employee.phone);
     };
 
     return (
@@ -37,7 +37,7 @@ function AddEmployee() {
                         </label>
                         <input
                             type="text"
-                            value={name}
+                            value={employee.name}
                             onChange={(event) => setName(event.target.value)}
                             placeholder="Enter employee name"
                             className="w-full rounded-lg border border-slate-300 p-3 outline-none focus:border-blue-500"
@@ -51,7 +51,7 @@ function AddEmployee() {
                         </label>
                         <input
                             type="email"
-                            value={email}
+                            value={employee.email}
                             onChange={(event) => setEmail(event.target.value)}
                             placeholder="Enter employee email"
                             className="w-full rounded-lg border border-slate-300 p-3 outline-none focus:border-blue-500"
@@ -64,7 +64,7 @@ function AddEmployee() {
                         </label>
                         <input
                             type="tel"
-                            value={phone}
+                            value={employee.phone}
                             onChange={(event) => setPhone(event.target.value)}
                             placeholder="Enter phone number"
                             className="w-full rounded-lg border border-slate-300 p-3 outline-none focus:border-blue-500"
