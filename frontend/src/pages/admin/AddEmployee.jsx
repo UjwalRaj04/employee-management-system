@@ -18,9 +18,7 @@ function AddEmployee() {
         }
 
 
-        console.log("Employee Name:", employee.name);
-        console.log("Employee email:", employee.email);
-        console.log("Employee Phone Number:", employee.phone);
+        console.log("Employee Name:", employee);
     };
 
     return (
