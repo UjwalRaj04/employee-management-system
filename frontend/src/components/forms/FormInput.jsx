@@ -1,14 +1,14 @@
-function FormInput({label,type,placeholder}){
-    return(
+function FormInput({ label, type, placeholder, value, onChange }) {
+    return (
         <div>
             <label className="mb-2 block font-medium text-slate-700">
                 {label}
             </label>
-            <input 
+            <input
                 type={type}
                 placeholder={placeholder}
                 className="w-full rounded-lg border border-slate-300 p-3 outline-none focus:border-blue-500"
-             />
+            />
         </div>
     );
 }
