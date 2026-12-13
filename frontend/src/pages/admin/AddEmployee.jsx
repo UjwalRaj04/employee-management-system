@@ -8,6 +8,9 @@ function AddEmployee(){
     //Store employee email
     const [email,setEmail]=useState("");
 
+    //Store employee phone
+    const [phone, setPhone]=useState("");
+
     const handleSubmit=(event)=>{
         event.preventDefault();
 
