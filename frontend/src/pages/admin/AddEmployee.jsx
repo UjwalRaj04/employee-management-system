@@ -12,7 +12,7 @@ function AddEmployee() {
     const handleSubmit = (event) => {
         event.preventDefault();
 
-        if (employee.email.includes("@")) {
+        if (!employee.email.includes("@")) {
             alert("Please enter a valid email address.");
             return;
         }
