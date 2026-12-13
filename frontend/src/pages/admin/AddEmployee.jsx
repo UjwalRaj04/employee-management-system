@@ -3,10 +3,10 @@ import { useState } from "react";
 function AddEmployee() {
 
     //Store Employee Details
-    const [employee, setEmployee]=useState({
-        name:"",
-        email:"",
-        phone:""
+    const [employee, setEmployee] = useState({
+        name: "",
+        email: "",
+        phone: ""
     });
 
     const handleSubmit = (event) => {
@@ -36,7 +36,7 @@ function AddEmployee() {
                         <input
                             type="text"
                             value={employee.name}
-                            onChange={(event) => setName(event.target.value)}
+                            onChange={(event) => setEmployee({...employee,name:event.target.value})}
                             placeholder="Enter employee name"
                             className="w-full rounded-lg border border-slate-300 p-3 outline-none focus:border-blue-500"
                             required />
@@ -50,7 +50,7 @@ function AddEmployee() {
                         <input
                             type="email"
                             value={employee.email}
-                            onChange={(event) => setEmail(event.target.value)}
+                            onChange={(event) => setEmployee({...employee,email:event.target.value})}
                             placeholder="Enter employee email"
                             className="w-full rounded-lg border border-slate-300 p-3 outline-none focus:border-blue-500"
                             required />
@@ -63,7 +63,7 @@ function AddEmployee() {
                         <input
                             type="tel"
                             value={employee.phone}
-                            onChange={(event) => setPhone(event.target.value)}
+                            onChange={(event) => setEmployee({...employee,phone:event.target.value})}
                             placeholder="Enter phone number"
                             className="w-full rounded-lg border border-slate-300 p-3 outline-none focus:border-blue-500"
                             required />
