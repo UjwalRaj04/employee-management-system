@@ -1,5 +1,5 @@
 import { useState } from "react";
-
+import FormInput from "../../components/forms/FormInput";
 function AddEmployee() {
 
     //Store Employee Details
