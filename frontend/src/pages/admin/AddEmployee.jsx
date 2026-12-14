@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import api from "../../services/api";
 import FormInput from "../../components/forms/FormInput";
 function AddEmployee() {
 
@@ -8,7 +9,7 @@ function AddEmployee() {
         email: "",
         phone: ""
     });
-
+    const [positions, setPositions]=useState([]);
     const handleSubmit = (event) => {
         event.preventDefault();
 
