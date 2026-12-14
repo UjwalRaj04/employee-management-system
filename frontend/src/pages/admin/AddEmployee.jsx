@@ -9,7 +9,24 @@ function AddEmployee() {
         email: "",
         phone: ""
     });
-    const [positions, setPositions]=useState([]);
+
+    //Positons state
+    const [positions, setPositions] = useState([]);
+
+    //Fetch positons
+    useEffect(() => {
+        const fetchPositions = async () => {
+            try {
+                const response = await api.get("/positions");
+                setPositions(response.data.positions)
+
+                console.log("Positions:", response.data.positions);
+            } catch (error) {
+                console.error("Failed to fetch positions:", error);
+            }
+        };
+        fetchPositions();
+    },[]);
     const handleSubmit = (event) => {
         event.preventDefault();
 
