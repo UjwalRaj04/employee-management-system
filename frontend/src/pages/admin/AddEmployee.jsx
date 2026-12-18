@@ -7,7 +7,8 @@ function AddEmployee() {
     const [employee, setEmployee] = useState({
         name: "",
         email: "",
-        phone: ""
+        phone: "",
+        position:""
     });
 
     //Positons state
