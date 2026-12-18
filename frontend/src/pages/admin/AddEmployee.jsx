@@ -72,6 +72,30 @@ function AddEmployee() {
                         value={employee.phone}
                         onChange={(event) => setEmployee({ ...employee, phone: event.target.value })}
                     />
+
+                    {/*Employee Position Dropdown*/}
+                    <div>
+                        <label className="mb-2 block font-medium text-slate-700">
+                            Employee Position
+                        </label>
+                        <select 
+                            name="position"
+                            value={employee.position}
+                            onChange={handleChange}
+                            className="w-full rounded-lg border border-slate-300 p-3 outline-none focus:border-blue-500"
+                            required>
+                                <option value="">
+                                    Select Employee position
+                                </option>
+                                {positions.map((position)=>(
+                                    <option
+                                        key={position._id}
+                                        value={position.name}>
+                                            {position.name}
+                                        </option>
+                                ))}
+                            </select>
+                    </div>
                     <button
                         type="submit"
                         className="rounded-lg bg-blue-600 px-6 py-3 font-medium text-white hover:bg-blue-700" >
