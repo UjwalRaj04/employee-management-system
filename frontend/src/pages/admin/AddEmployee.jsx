@@ -44,7 +44,7 @@ function AddEmployee() {
         }
 
 
-        console.log("Employee Name:", employee);
+        console.log("Employee Details:", employee);
     };
 
     return (
@@ -60,7 +60,7 @@ function AddEmployee() {
                         type="text"
                         placeholder="Enter employee name"
                         value={employee.name}
-                        onChange={(event) => setEmployee({ ...employee, name: event.target.value })}
+                        onChange={handleChange}
                     />
 
                     {/*Employee Email*/}
@@ -69,7 +69,7 @@ function AddEmployee() {
                         type="email"
                         placeholder="Enter employee email"
                         value={employee.email}
-                        onChange={(event) => setEmployee({ ...employee, email: event.target.value })}
+                        onChange={handleChange}
                     />
                     {/*Employee Phone number */}
                     <FormInput
@@ -77,7 +77,7 @@ function AddEmployee() {
                         type="tel"
                         placeholder="Enter phone number"
                         value={employee.phone}
-                        onChange={(event) => setEmployee({ ...employee, phone: event.target.value })}
+                        onChange={handleChange}
                     />
 
                     {/*Employee Position Dropdown*/}
