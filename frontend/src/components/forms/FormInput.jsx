@@ -1,4 +1,4 @@
-function FormInput({ label, type, placeholder, value, onChange }) {
+function FormInput({ label, type, placeholder, value, onChange, name}) {
     return (
         <div>
             <label className="mb-2 block font-medium text-slate-700">
@@ -6,6 +6,7 @@ function FormInput({ label, type, placeholder, value, onChange }) {
             </label>
             <input
                 value={value}
+                name={name}
                 onChange={onChange}
                 type={type}
                 placeholder={placeholder}
