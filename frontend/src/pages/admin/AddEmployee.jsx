@@ -8,7 +8,7 @@ function AddEmployee() {
         name: "",
         email: "",
         phone: "",
-        position:""
+        position: ""
     });
 
     //Positons state
@@ -27,7 +27,14 @@ function AddEmployee() {
             }
         };
         fetchPositions();
-    },[]);
+    }, []);
+
+    const handleChange = (event) => {
+        const { name, value } = event.target;
+
+        setEmployee({ ...employee, [name]: value });
+    };
+
     const handleSubmit = (event) => {
         event.preventDefault();
 
@@ -78,23 +85,23 @@ function AddEmployee() {
                         <label className="mb-2 block font-medium text-slate-700">
                             Employee Position
                         </label>
-                        <select 
+                        <select
                             name="position"
                             value={employee.position}
                             onChange={handleChange}
                             className="w-full rounded-lg border border-slate-300 p-3 outline-none focus:border-blue-500"
                             required>
-                                <option value="">
-                                    Select Employee position
+                            <option value="">
+                                Select Employee position
+                            </option>
+                            {positions.map((position) => (
+                                <option
+                                    key={position._id}
+                                    value={position.name}>
+                                    {position.name}
                                 </option>
-                                {positions.map((position)=>(
-                                    <option
-                                        key={position._id}
-                                        value={position.name}>
-                                            {position.name}
-                                        </option>
-                                ))}
-                            </select>
+                            ))}
+                        </select>
                     </div>
                     <button
                         type="submit"
