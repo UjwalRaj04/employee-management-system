@@ -45,7 +45,7 @@ function AddEmployee() {
 
 
         console.log("Employee Details:", employee);
-    };
+    };  
 
     return (
         <div className="min-h-screen bg-slate-100 p-8">
