@@ -128,6 +128,16 @@ function AddEmployee() {
                         value={employee.joiningDate}
                         onChange={handleChange}
                     />
+
+                    {/*Date of Birth */}
+                    <FormInput
+                        label="Date of Birth"
+                        type="date"
+                        name="dateOfBirth"
+                        value={employee.dateOfBirth}
+                        onChange={handleChange}
+                    />
+                    
                     <button
                         type="submit"
                         className="rounded-lg bg-blue-600 px-6 py-3 font-medium text-white hover:bg-blue-700" >
