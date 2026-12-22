@@ -58,6 +58,7 @@ function AddEmployee() {
                     <FormInput
                         label="Employee Name"
                         type="text"
+                        name="name"
                         placeholder="Enter employee name"
                         value={employee.name}
                         onChange={handleChange}
@@ -67,6 +68,7 @@ function AddEmployee() {
                     <FormInput
                         label="Employee Email"
                         type="email"
+                        name="email"
                         placeholder="Enter employee email"
                         value={employee.email}
                         onChange={handleChange}
@@ -77,6 +79,7 @@ function AddEmployee() {
                         type="tel"
                         placeholder="Enter phone number"
                         value={employee.phone}
+                        name="phone"
                         onChange={handleChange}
                     />
 
