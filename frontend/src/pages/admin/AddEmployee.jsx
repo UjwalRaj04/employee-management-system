@@ -11,11 +11,14 @@ function AddEmployee() {
         position: "",
         location: "",
         joiningDate: "",
-        dateOfBirth:""
+        dateOfBirth: ""
     });
 
     //Positons state
     const [positions, setPositions] = useState([]);
+
+    //Loading State
+    const [isSubmitting, setSubmitting] = useState(false);
 
     //Fetch positons
     useEffect(() => {
@@ -38,13 +41,44 @@ function AddEmployee() {
         setEmployee({ ...employee, [name]: value });
     };
 
-    const handleSubmit = (event) => {
+    const handleSubmit = async (event) => {
         event.preventDefault();
 
         if (!employee.email.includes("@")) {
             alert("Please enter a valid email address.");
             return;
         }
+        try {
+            //Start Submission
+            setSubmitting(true);
+
+            //Send employee details to backend
+            const response = await api.post("/employees", employee);
+
+            //Success Message
+            alert("Employee created Sucessfully!")
+
+            console.log("Created Employee:", response.data.employee);
+
+            //Clear the form after successfull submission
+            setEmployee({
+                name: "",
+                email: "",
+                phone: "",
+                location: "",
+                position: "",
+                dateOfBirth: "",
+                joiningDate: ""
+            });
+
+        } catch (error) {
+            console.error("Employee Creation Failed:", error);
+            
+            alert(error.response?.data?.message || "Failed to create employee. Please try again.");
+        }finally{
+            //Stop Submission
+            setSubmitting(false)
+        };
 
 
         console.log("Employee Details:", employee);
@@ -137,7 +171,7 @@ function AddEmployee() {
                         value={employee.dateOfBirth}
                         onChange={handleChange}
                     />
-                    
+
                     <button
                         type="submit"
                         className="rounded-lg bg-blue-600 px-6 py-3 font-medium text-white hover:bg-blue-700" >
