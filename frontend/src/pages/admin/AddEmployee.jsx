@@ -10,7 +10,8 @@ function AddEmployee() {
         phone: "",
         position: "",
         location: "",
-        joiningDate: ""
+        joiningDate: "",
+        dateOfBirth:""
     });
 
     //Positons state
