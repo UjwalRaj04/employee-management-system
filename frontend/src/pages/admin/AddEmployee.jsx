@@ -8,7 +8,8 @@ function AddEmployee() {
         name: "",
         email: "",
         phone: "",
-        position: ""
+        position: "",
+        location:""
     });
 
     //Positons state
@@ -106,6 +107,8 @@ function AddEmployee() {
                             ))}
                         </select>
                     </div>
+
+                    {/*Location */}
                     <button
                         type="submit"
                         className="rounded-lg bg-blue-600 px-6 py-3 font-medium text-white hover:bg-blue-700" >
