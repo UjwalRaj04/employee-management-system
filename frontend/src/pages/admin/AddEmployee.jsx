@@ -9,7 +9,8 @@ function AddEmployee() {
         email: "",
         phone: "",
         position: "",
-        location:""
+        location:"",
+        joiningDate:""
     });
 
     //Positons state
