@@ -174,8 +174,9 @@ function AddEmployee() {
 
                     <button
                         type="submit"
-                        className="rounded-lg bg-blue-600 px-6 py-3 font-medium text-white hover:bg-blue-700" >
-                        Add Employee
+                        disabled={isSubmitting}
+                        className="rounded-lg bg-blue-600 px-6 py-3 font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50" >
+                        {isSubmitting ? "Creating Employee...":"Add Employeeee"}
                     </button>
                 </form>
             </div>
