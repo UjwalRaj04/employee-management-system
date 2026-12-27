@@ -45,8 +45,39 @@ function EmployeeList() {
                 <h1 className="text-3xl font-bold text-slate-800">
                     Employee Directory
                 </h1>
+
+                <p className="mt-2 text-slate-500">
+                    View and manage your organisation's employees.
+                </p>
+
+                {/*Employee Count */}
+                <div className="mt-8 rounded-xl bg-white p-6 shadow">
+                    <p className="text-sm text-slate-500">
+                        Total Employees   
+                    </p>
+                    <h2 className="mt-2 text-3xl font-bold text-slate-800">
+                        {employees.length}
+                    </h2>
+                </div>
+
+                {/*Loading Msg */}
+                {loading&&(
+                    <p className="mt-6 text-slate-500">
+                        Loading Employees....
+                    </p>
+                )}
+
+                {/*Error Msg */}
+                {error&&(
+                    <p className="mt-6 text-slate-red-600">
+                        {error}
+                    </p>
+                )}
+
+                {/*Employee table will go here*/}
             </div>
         </div>
     )
 
 }
+export default EmployeeList;
