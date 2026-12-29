@@ -2,6 +2,7 @@ import {Routes, Route, Navigate} from "react-router-dom";
 import Login from "./pages/auth/Login";
 import AddEmployee from "./pages/admin/AddEmployee";
 import EmployeeList from "./pages/admin/EmployeeList";
+import EmployeeDetails from "./pages/admin/EmployeeDetails";
 function App() {
     return(
         <Routes>
