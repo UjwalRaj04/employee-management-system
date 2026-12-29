@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link  } from "react-router-dom";
+import { Link } from "react-router-dom";
 import api from "../../services/api";
 
 function EmployeeList() {
@@ -8,7 +8,7 @@ function EmployeeList() {
     const [employees, setEmployees] = useState([]);
 
     //Store search input
-    const [search,setSearch]=useState("");
+    const [search, setSearch] = useState("");
 
     //Track loading status
     const [loading, setLoading] = useState(true);
@@ -44,8 +44,8 @@ function EmployeeList() {
     }, []);
 
     //Filter employees using the search input
-    const filteredEmployees=employees.filter((employee)=>{
-        const searchTerm=search.toLowerCase();
+    const filteredEmployees = employees.filter((employee) => {
+        const searchTerm = search.toLowerCase();
 
         return (
             employee.name?.toLowerCase().includes(searchTerm)
@@ -57,36 +57,57 @@ function EmployeeList() {
     });
 
     return (
-        <div className="min-h-screen bg-slate-700 p-8">
+        <div className="min-h-screen bg-slate-100 p-8">
 
-            <div className="mx-auto max-w-6xl">
-                <h1 className="text-3xl font-bold text-slate-800">
-                    Employee Directory
-                </h1>
+            <div className="mx-auto max-w-7xl">
+                {/*Page Heading */}
+                <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+                    <div>
+                        <h1 className="text-3xl font-bold text-slate-800">
+                            Employee Directory
+                        </h1>
 
-                <p className="mt-2 text-slate-500">
-                    View and manage your organisation's employees.
-                </p>
-
+                        <p className="mt-2 text-slate-500">
+                            View and manage your organisation's employees.
+                        </p>
+                    </div>
+                    {/*Add Employee Button */}
+                    <Link to="/admin/add-employee" className="rounded-lg bg-blue-600 px-5 py-3 text-center font-medium text-white hover:bg-blue-700">
+                    +Add Employee
+                    </Link>
+                </div>
                 {/*Employee Count */}
                 <div className="mt-8 rounded-xl bg-white p-6 shadow">
-                    <p className="text-sm text-slate-500">
-                        Total Employees   
+                    <p className="text-sm font-medium text-slate-500">
+                        Total Employees
                     </p>
                     <h2 className="mt-2 text-3xl font-bold text-slate-800">
                         {employees.length}
                     </h2>
                 </div>
+                {/*Search section*/}
+                <div className="mt-8 rounded-xl bg-white p-6 shadow-sm">
+                    <label className="mb-2 block font-medium text-slate-700">
+                        Search Employees
+                    </label>
 
+                    <input
+                        type="text"
+                        value={search}
+                        onChange={(event)=>setSearch(event.target.value)}
+                        placeholder="Search by name, email or position..."
+                        className="w-full rounded-lg border border-slate-300 p-3 outline-none focus:border-blue-500"
+                    />
+                </div>
                 {/*Loading Msg */}
-                {loading&&(
+                {loading && (
                     <p className="mt-6 text-slate-500">
                         Loading Employees....
                     </p>
                 )}
 
                 {/*Error Msg */}
-                {error&&(
+                {error && (
                     <p className="mt-6 text-slate-red-600">
                         {error}
                     </p>
