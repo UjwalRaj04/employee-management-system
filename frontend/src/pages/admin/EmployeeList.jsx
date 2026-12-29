@@ -73,7 +73,7 @@ function EmployeeList() {
                     </div>
                     {/*Add Employee Button */}
                     <Link to="/admin/add-employee" className="rounded-lg bg-blue-600 px-5 py-3 text-center font-medium text-white hover:bg-blue-700">
-                    +Add Employee
+                        +Add Employee
                     </Link>
                 </div>
                 {/*Employee Count */}
@@ -94,7 +94,7 @@ function EmployeeList() {
                     <input
                         type="text"
                         value={search}
-                        onChange={(event)=>setSearch(event.target.value)}
+                        onChange={(event) => setSearch(event.target.value)}
                         placeholder="Search by name, email or position..."
                         className="w-full rounded-lg border border-slate-300 p-3 outline-none focus:border-blue-500"
                     />
@@ -108,12 +108,80 @@ function EmployeeList() {
 
                 {/*Error Msg */}
                 {error && (
-                    <p className="mt-8 rounded-lg bg-red-100 p-4 text-red-600">
+                    <div className="mt-8 rounded-lg bg-red-100 p-4 text-red-700">
                         {error}
-                    </p>
+                    </div>
                 )}
 
                 {/*Employee table will go here*/}
+                {!loading && !error && (
+                    <div className="mt-8 overflow-x-auto rounded-xl bg-white shadow-sm">
+                        <table className="w-full text-left">
+                            <thead className="border-b bg-slate-50">
+                                <tr>
+                                    <th className="px-6 py-4 text-sm font-semibold text-slate-600">
+                                        Employee
+                                    </th>
+
+                                    <th className="px-6 py-4 text-sm font-semibold text-slate-600">
+                                        Email
+                                    </th>
+
+                                    <th className="px-6 py-4 text-sm font-semibold text-slate-600">
+                                        Phone
+                                    </th>
+
+                                    <th className="px-6 py-4 text-sm font-semibold text-slate-600">
+                                        Position
+                                    </th>
+
+                                    <th className="px-6 py-4 text-sm font-semibold text-slate-600">
+                                        Branch
+                                    </th>
+                                </tr>
+                            </thead>
+
+                            <tbody className="divide-y divide-slate-100">
+                                {filteredEmployees.map((employee) => (
+                                    <tr
+                                        key={employee._id}
+                                        className="hover:bg-slate-50"
+                                    >
+                                        <td className="px-6 py-4 font-medium text-slate-800">
+                                            {employee.name}
+                                        </td>
+
+                                        <td className="px-6 py-4 text-slate-600">
+                                            {employee.email}
+                                        </td>
+
+                                        <td className="px-6 py-4 text-slate-600">
+                                            {employee.phone}
+                                        </td>
+
+                                        <td className="px-6 py-4 text-slate-600">
+                                            {employee.position}
+                                        </td>
+
+                                        <td className="px-6 py-4 text-slate-600">
+                                            {employee.branch?.name || "Not Assigned"}
+                                        </td>
+                                    </tr>
+                                ))}
+                                {/*No Employees found */}
+                                {filteredEmployees.length===0 && (
+                                    <tr>
+                                        <td
+                                            colSpan="5"
+                                            className="px-6 py-10 text-center">
+                                                No employees found.
+                                            </td>
+                                    </tr>
+                                )}
+                            </tbody>
+                        </table>
+                    </div>
+                )}
             </div>
         </div>
     )
