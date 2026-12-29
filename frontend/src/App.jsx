@@ -1,6 +1,7 @@
 import {Routes, Route, Navigate} from "react-router-dom";
 import Login from "./pages/auth/Login";
 import AddEmployee from "./pages/admin/AddEmployee";
+import EmployeeList from "./pages/admin/EmployeeList";
 function App() {
     return(
         <Routes>
@@ -10,7 +11,11 @@ function App() {
             {/*Default Page */}
             <Route path="/" element={<Navigate to="/login" replace />}/>
 
+            {/*Admin Employee Creation Page */}
             <Route path="/admin/add-employee" element={<AddEmployee/>}/>
+
+            {/*Employee List Page */}
+            <Route path="/employee-list" element={<EmployeeList/>}/>
         </Routes>
     )
 }
