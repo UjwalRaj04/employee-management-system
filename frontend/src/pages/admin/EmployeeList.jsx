@@ -101,14 +101,14 @@ function EmployeeList() {
                 </div>
                 {/*Loading Msg */}
                 {loading && (
-                    <p className="mt-6 text-slate-500">
+                    <p className="mt-8 text-center text-slate-500">
                         Loading Employees....
                     </p>
                 )}
 
                 {/*Error Msg */}
                 {error && (
-                    <p className="mt-6 text-slate-red-600">
+                    <p className="mt-8 rounded-lg bg-red-100 p-4 text-red-600">
                         {error}
                     </p>
                 )}
