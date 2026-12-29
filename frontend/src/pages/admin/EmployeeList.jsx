@@ -31,7 +31,7 @@ function EmployeeList() {
                 //Store employee records
                 setEmployees(response.data.employees || []);
 
-                console.log("Employees:".response.data.employees);
+                console.log("Employees:",response.data.employees);
             } catch (error) {
 
                 console.error("Failed to fetch employees:", error);
