@@ -7,6 +7,9 @@ function EmployeeList() {
     //store all employees retrieved from backend
     const [employees, setEmployees] = useState([]);
 
+    //Store search input
+    const [search,setSearch]=useState("");
+
     //Track loading status
     const [loading, setLoading] = useState(true);
 
@@ -20,12 +23,13 @@ function EmployeeList() {
             try {
 
                 setLoading(true);
+                setError("");
 
                 //Request employees from backend
                 const response = await api.get("/employees");
 
                 //Store employee records
-                setEmployees(response.data.employees);
+                setEmployees(response.data.employees || []);
 
                 console.log("Employees:".response.data.employees);
             } catch (error) {
@@ -38,6 +42,19 @@ function EmployeeList() {
         };
         fetchEmployees();
     }, []);
+
+    //Filter employees using the search input
+    const filteredEmployees=employees.filter((employee)=>{
+        const searchTerm=search.toLowerCase();
+
+        return (
+            employee.name?.toLowerCase().includes(searchTerm)
+            ||
+            employee.email?.toLowerCase().includes(searchTerm)
+            ||
+            employee.position?.toLowerCase().includes(searchTerm)
+        );
+    });
 
     return (
         <div className="min-h-screen bg-slate-700 p-8">
