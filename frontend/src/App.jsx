@@ -15,7 +15,7 @@ function App() {
             <Route path="/admin/add-employee" element={<AddEmployee/>}/>
 
             {/*Employee List Page */}
-            <Route path="/employee-list" element={<EmployeeList/>}/>
+            <Route path="/admin/employee-list" element={<EmployeeList/>}/>
         </Routes>
     )
 }
