@@ -51,6 +51,25 @@ function EmployeeDetails() {
                     Loading employee details..
                 </p>
             </div>
+        );
+    }
+
+    //Error Screen
+    if(error){
+        return(
+            <div className="min-h-screen bg-slate-100 p-8">
+                <div className="mx-auto max-w-4xl">
+                    <p className="rounded-lg bg-red-100 p-4 text-red-700">
+                        {error}
+                    </p>
+
+                    <Link
+                        to="/admin/employees"
+                        className="mt-6 inline-block text-blue-600 hover:underline">
+                            -- Back to Employees
+                        </Link>
+                </div>
+            </div>
         )
     }
 }
