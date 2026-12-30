@@ -153,7 +153,7 @@ function EmployeeDetails() {
                             <DetailItem label="Branch City" value={employee.branch?.city || "Not availiable"}/>
 
                             <DetailItem label="Pay" 
-                                value={employee.pay !== undefined ? `$${employee.pay}/${employee.payPeriod || ""}`
+                                value={employee.pay !== undefined ? `£${employee.pay}/${employee.payPeriod || ""}`
                                 : "Not Availiable"
                             }/>
                         </div>
