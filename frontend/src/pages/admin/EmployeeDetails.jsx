@@ -55,8 +55,8 @@ function EmployeeDetails() {
     }
 
     //Error Screen
-    if(error){
-        return(
+    if (error) {
+        return (
             <div className="min-h-screen bg-slate-100 p-8">
                 <div className="mx-auto max-w-4xl">
                     <p className="rounded-lg bg-red-100 p-4 text-red-700">
@@ -66,11 +66,51 @@ function EmployeeDetails() {
                     <Link
                         to="/admin/employees"
                         className="mt-6 inline-block text-blue-600 hover:underline">
-                            -- Back to Employees
-                        </Link>
+                        -- Back to Employees
+                    </Link>
                 </div>
             </div>
         )
     }
+
+    return (
+        <div className="min-h-screen bg-slate-100 p-8">
+            <div className="mx-auto max-w-5xl">
+                {/*Page Header */}
+                <div className="mb-8">
+                    <Link
+                        to="/admin/employees"
+                        className="text-sm font-medium text-blue-600 hover:underline">
+                        Back to Employees
+                    </Link>
+
+                    <h1 className="mt-4 text-3xl font-bold text-slate-800">
+                        Employee Details
+                    </h1>
+
+                    <p className="mt-2 text-slate-500">
+                        View employee information and employment details.
+                    </p>
+                </div>
+
+                {/*Employee Profile */}
+                <div className="rounded-xl bg-white p-8 shadow-sm">
+                    <div className="flex items-center gap-5 border-b border-slate-200 pb-8">
+                        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-blue-100 text-2xl font-bold text-blue-700">
+                            {employee.name?.charAt(0).toUpperCase()}
+                        </div>
+
+                        <div>
+                            <h2 className="text-2xl font-bold text-slate-800">
+                                {employee.name}
+                            </h2>
+
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    )
 }
 export default EmployeeDetails;
