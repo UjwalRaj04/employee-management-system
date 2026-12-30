@@ -105,12 +105,76 @@ function EmployeeDetails() {
                                 {employee.name}
                             </h2>
 
-                            
+                            <p className="mt-1 text-slate-500">
+                                {employee.position}
+                            </p>
+
+                            <span className="mt-2 inline-block rounded-full bg-green-100 px-3 py-1 text-sm text-green-700">
+                                {employee.status || "Active"}
+                            </span>
+                        </div>
+                    </div>
+
+                    {/*Personal Info */}
+                    <div className="mt-8">
+                        <h3 className="mb-5 text-lg font-semibold text-slate-800">
+                            Personal Information
+                        </h3>
+
+                        <div className="grid gap-6 sm:grid-cols-2">
+
+                            <DetailItem label="Full Name" value={employee.name} />
+
+                            <DetailItem label="Email" value={employee.email} />
+
+                            <DetailItem label="Phone" value={employee.phone} />
+
+                            <DetailItem label="Date of Birth" value={formatDate(employee.dateOfBirth)} />
+
+                            <DetailItem label="Location" value={formatDate(employee.dateOfBirth)} />
+
+                        </div>
+                    </div>
+
+                    {/*Employment Information */}
+                    <div className="mt-10 border-t border-slate-200 pt-8">
+                        <h3 className="mb-5 text-lg font-semibold text-slate-800">
+                            Employment Information
+                        </h3>
+
+                        <div className="grid gap-6 sm:grid-cols-2">
+
+                            <DetailItem label="Position" value={employee.position}/>
+
+                            <DetailItem label="Joining Date" value={formatDate(employee.joiningDate)}/>
+
+                            <DetailItem label="Branch" value={employee.branch?.name || "Not assigned"}/>
+
+                            <DetailItem label="Branch City" value={employee.branch?.city || "Not availiable"}/>
+
+                            <DetailItem label="Pay" 
+                                value={employee.pay !== undefined ? `$${employee.pay}/${employee.payPeriod || ""}`
+                                : "Not Availiable"
+                            }/>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    )
+    );
+    //Reusable info component
+function DetailItem({label,value}){
+    return(
+        <div>
+            <p className="text-sm text-slate-500">
+                {label}
+            </p>
+
+            <p className="mt-1 font-medium text-slate-800">
+                {value || "Not provided"}
+            </p>
+        </div>
+    );
+}
 }
 export default EmployeeDetails;
