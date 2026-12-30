@@ -162,6 +162,8 @@ function EmployeeDetails() {
             </div>
         </div>
     );
+
+}
     //Reusable info component
 function DetailItem({label,value}){
     return(
@@ -175,6 +177,5 @@ function DetailItem({label,value}){
             </p>
         </div>
     );
-}
 }
 export default EmployeeDetails;
