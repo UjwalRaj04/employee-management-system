@@ -131,7 +131,7 @@ function EmployeeDetails() {
 
                             <DetailItem label="Date of Birth" value={formatDate(employee.dateOfBirth)} />
 
-                            <DetailItem label="Location" value={formatDate(employee.dateOfBirth)} />
+                            <DetailItem label="Location" value={formatDate(employee.location)} />
 
                         </div>
                     </div>
